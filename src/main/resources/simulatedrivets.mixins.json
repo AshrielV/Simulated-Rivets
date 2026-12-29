@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.ashrielv.simulatedrivets.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockPlaceContextRivetCollisionMixin",
+    "BlockItemRivetCollisionMixin",
+    "SubLevelAssemblyHelperRivetMixin",
+    "LevelChunkRivetHostMixin",
+    "BlockRivetDropMixin",
+    "SubLevelEntityCollisionRivetBlockMixin",
+    "compat.MergingGlueBlockEntityRivetMixin"
+  ],
+  "client": [
+    "SingleBlockSubLevelWrapperRivetMixin",
+    "VanillaSingleSubLevelRenderDataRivetMixin",
+    "MouseHandlerRivetFineRotationMixin"
+  ],
+  "server": []
+}

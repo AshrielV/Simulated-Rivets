@@ -1,0 +1,36 @@
+Simulated Rivets
+================
+
+This mod is the rivet feature extracted from Create: Coasters Simulated
+by SilverGold, which is licensed under the MIT License:
+
+  - CurseForge: https://www.curseforge.com/minecraft/mc-mods/create-coasters-simulated
+  - Modrinth:   https://modrinth.com/mod/create-coasters-simulated
+
+The MIT license is declared on both project pages and in the
+META-INF/neoforge.mods.toml of the published 0.1.6 jar
+(simulatedcoasters-0.1.6.jar, the version this extraction is based on).
+No public source repository is linked from either page, so the rivet code,
+models, textures, sounds, and data files here were recovered by decompiling
+that jar (Vineflower) and then trimmed to the rivet feature only.
+
+Changes made for this extraction:
+  - Removed the coaster track, cart, balloon, and ponder features.
+  - Renamed the mod id / namespace from "simulatedcoasters" to
+    "simulatedrivets" and the Java package from
+    dev.silvergold.simulatedcoasters to dev.ashrielv.simulatedrivets, so
+    this mod can be installed alongside the original.
+  - Replaced the original balloon/cart host checks with registry-id checks
+    (dev.ashrielv.simulatedrivets.compat.CoastersCompat) so rivets still
+    refuse balloon hosts and still receive universal-drag compensation on
+    cart sub-levels when Create: Coasters Simulated is also installed.
+  - Trimmed the shared client/config/mixin registration classes to the
+    rivet hooks only.
+
+The original rivet code and assets remain Copyright (c) 2026 SilverGold
+under the MIT License (see LICENSE). The extraction and modifications are
+Copyright (c) 2026 AshrielV, also under the MIT License.
+
+This project is not affiliated with SilverGold, the Create team, or the
+Sable / Create: Aeronautics team. Create and Sable are required
+dependencies and are not bundled with this mod.

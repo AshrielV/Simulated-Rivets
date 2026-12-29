@@ -1,0 +1,24 @@
+{
+  "rivet.rotate": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "simulatedrivets:rivet/rivet_rotate"
+      }
+    ],
+    "subtitle": "simulatedrivets.subtitle.rivet.rotate"
+  },
+  "rivet.place": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "simulatedrivets:rivet/rivet_place_1"
+      },
+      {
+        "type": "file",
+        "name": "simulatedrivets:rivet/rivet_place_2"
+      }
+    ],
+    "subtitle": "simulatedrivets.subtitle.rivet.place"
+  }
+}

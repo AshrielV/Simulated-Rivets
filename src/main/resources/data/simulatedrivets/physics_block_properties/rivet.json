@@ -1,0 +1,6 @@
+{
+  "selector": "simulatedrivets:rivet",
+  "properties": {
+    "sable:mass": 0.25
+  }
+}

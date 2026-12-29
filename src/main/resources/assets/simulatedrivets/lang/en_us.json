@@ -1,0 +1,19 @@
+{
+  "itemGroup.simulatedrivets": "Simulated Rivets",
+  "item.simulatedrivets.rivet": "Rivet",
+  "item.simulatedrivets.rivet.tooltip.summary": "Allows blocks to be placed at _any angle_ or _offset from the grid_.",
+  "item.simulatedrivets.rivet.tooltip.condition1": "Press [%s] during placement",
+  "item.simulatedrivets.rivet.tooltip.behaviour1": "_Rotates_ in _15°_ steps",
+  "item.simulatedrivets.rivet.tooltip.condition2": "Hold [%s] during placement",
+  "item.simulatedrivets.rivet.tooltip.behaviour2": "Precise _360°_ rotation",
+  "item.simulatedrivets.rivet.tooltip.condition3": "Hold [%s] during placement",
+  "item.simulatedrivets.rivet.tooltip.behaviour3": "Disables _position_ snapping. Place rivet freely.",
+  "block.simulatedrivets.rivet": "Rivet",
+  "simulatedrivets.rivet.insufficient_support": "Cannot place rivet here",
+  "simulatedrivets.rivet.placement_angle": "Angle: %s°",
+  "simulatedrivets.rivet.placement_controls_free": "%s to disable snap",
+  "simulatedrivets.rivet.placement_controls_rotate": "Tap/Hold %s to rotate",
+  "simulatedrivets.subtitle.rivet.rotate": "Rivet rotates",
+  "simulatedrivets.subtitle.rivet.place": "Rivet placed",
+  "simulatedrivets.rivet.placement_controls_sep": " | "
+}
