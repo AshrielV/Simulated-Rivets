@@ -5,14 +5,14 @@ issueTrackerURL = "https://github.com/AshrielV/Simulated-Rivets/issues"
 
 [[mods]]
 modId = "simulatedrivets"
-version = "1.0.0"
+version = "1.1.0"
 displayName = "Simulated Rivets"
 logoFile = "logo.png"
 authors = "SilverGold (original rivet feature), AshrielV (extraction)"
 credits = "Rivet feature extracted from Create: Coasters Simulated by SilverGold (MIT). See NOTICE."
 description = '''
 Just the rivet from Create: Coasters Simulated: place blocks at any angle or offset from the grid, held together as Sable sub-levels. No coaster tracks, carts, or balloons.
-Requires Create and Sable.
+Requires Sable. Create is optional.
 '''
 
 [[mixins]]
@@ -34,17 +34,10 @@ config = "simulatedrivets.mixins.json"
 
 [[dependencies.simulatedrivets]]
     modId = "create"
-    type = "required"
+    type = "optional"
     versionRange = "[6.0.10,)"
     ordering = "NONE"
     side = "BOTH"
-
-[[dependencies.simulatedrivets]]
-    modId = "flywheel"
-    type = "required"
-    versionRange = "[1.0.6,)"
-    ordering = "NONE"
-    side = "CLIENT"
 
 [[dependencies.simulatedrivets]]
     modId = "sable"

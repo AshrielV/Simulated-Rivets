@@ -6,8 +6,7 @@
  */
 package dev.ashrielv.simulatedrivets.client;
 
-import net.createmod.catnip.data.Pair;
-import net.createmod.catnip.outliner.Outliner;
+import dev.ashrielv.simulatedrivets.compat.OutlineSink;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -24,7 +23,7 @@ public final class OrientedBoxOutlineRenderer {
    }
 
    public static void showEndCaps(
-      Outliner outliner,
+      OutlineSink outliner,
       String keyPrefix,
       Vec3 center,
       Vec3 axisRight,
@@ -39,13 +38,13 @@ public final class OrientedBoxOutlineRenderer {
       if (corners != null) {
          for (int i = 0; i < 8; i++) {
             int[] e = EDGES[i];
-            outliner.showLine(Pair.of(keyPrefix, i), corners[e[0]], corners[e[1]]).colored(color).lineWidth(0.0625F);
+            outliner.showLine(keyPrefix, i, corners[e[0]], corners[e[1]], color, 0.0625F);
          }
       }
    }
 
    public static void show(
-      Outliner outliner,
+      OutlineSink outliner,
       String keyPrefix,
       Vec3 center,
       Vec3 axisRight,
@@ -60,20 +59,20 @@ public final class OrientedBoxOutlineRenderer {
       if (corners != null) {
          for (int i = 0; i < 12; i++) {
             int[] e = EDGES[i];
-            outliner.showLine(Pair.of(keyPrefix, i), corners[e[0]], corners[e[1]]).colored(color).lineWidth(0.0625F);
+            outliner.showLine(keyPrefix, i, corners[e[0]], corners[e[1]], color, 0.0625F);
          }
       }
    }
 
-   public static void clear(Outliner outliner, String keyPrefix) {
+   public static void clear(OutlineSink outliner, String keyPrefix) {
       for (int i = 0; i < 12; i++) {
-         outliner.remove(Pair.of(keyPrefix, i));
+         outliner.remove(keyPrefix, i);
       }
    }
 
-   public static void clearEndCaps(Outliner outliner, String keyPrefix) {
+   public static void clearEndCaps(OutlineSink outliner, String keyPrefix) {
       for (int i = 0; i < 12; i++) {
-         outliner.remove(Pair.of(keyPrefix, i));
+         outliner.remove(keyPrefix, i);
       }
    }
 

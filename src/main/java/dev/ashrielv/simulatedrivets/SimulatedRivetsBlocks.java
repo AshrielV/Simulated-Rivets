@@ -5,6 +5,7 @@
  */
 package dev.ashrielv.simulatedrivets;
 
+import dev.ashrielv.simulatedrivets.compat.CreateCompat;
 import dev.ashrielv.simulatedrivets.rivet.RivetBlock;
 import dev.ashrielv.simulatedrivets.rivet.RivetBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister.Blocks;
 
 public final class SimulatedRivetsBlocks {
    public static final Blocks BLOCKS = DeferredRegister.createBlocks(SimulatedRivets.MOD_ID);
-   public static final DeferredBlock<RivetBlock> RIVET = BLOCKS.register("rivet", () -> new RivetBlock(RivetBlock.defaultProperties()));
+   public static final DeferredBlock<RivetBlock> RIVET = BLOCKS.register("rivet", () -> CreateCompat.createRivetBlock(RivetBlock.defaultProperties()));
    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SimulatedRivets.MOD_ID);
    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RivetBlockEntity>> RIVET_BE = BLOCK_ENTITY_TYPES.register(
       "rivet", () -> Builder.of(RivetBlockEntity::new, new Block[]{(Block)RIVET.get()}).build(null)

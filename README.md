@@ -6,13 +6,13 @@ A rivet is placed on a block face and becomes its own little [Sable](https://mod
 
 - Tap/hold **Alt** during placement to rotate in 15° steps; hold Alt for precise 360° rotation (scroll for fine rotation).
 - Hold **Ctrl** during placement to disable position snapping and place freely.
-- Crafted from an iron sheet over an iron nugget.
+- Crafted from an iron sheet over an iron nugget (an iron ingot instead of the sheet when Create is not installed).
 
 ## Requirements
 
 - Minecraft **1.21.1**, NeoForge **21.1.228+**
-- [Create](https://modrinth.com/mod/create) **6.0.10+** (client also needs Flywheel 1.0.6+, which Create bundles)
 - [Sable](https://modrinth.com/mod/sable) **2.0.0+**
+- [Create](https://modrinth.com/mod/create) **6.0.10+** is **optional**. With it, the rivet uses Create's rebindable Alt/Ctrl keys, placement outline, tooltip, and wrench handling, and crafts from an iron sheet. Without it, the same features run on vanilla fallbacks (physical Alt/Ctrl, own outline renderer and tooltip) and it crafts from an iron ingot.
 
 Install on both client and server.
 
@@ -29,7 +29,7 @@ Install on both client and server.
 ./gradlew build
 ```
 
-The jar lands in `build/libs/simulatedrivets-1.0.0.jar`. Create and Sable are pulled from the Modrinth Maven for compilation/dev runs and are not bundled.
+The jar lands in `build/libs/simulatedrivets-1.1.0.jar`. Create and Sable are pulled from their Mavens for compilation/dev runs and are not bundled. Add `-PwithCreate=false` to a dev run to test without Create.
 
 ## License
 

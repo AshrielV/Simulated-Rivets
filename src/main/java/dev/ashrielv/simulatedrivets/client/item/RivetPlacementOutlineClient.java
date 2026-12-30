@@ -6,20 +6,20 @@
  */
 package dev.ashrielv.simulatedrivets.client.item;
 
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllKeys;
+import dev.ashrielv.simulatedrivets.compat.CreateCompat;
 import dev.ashrielv.simulatedrivets.SimulatedRivets;
 import dev.ashrielv.simulatedrivets.SimulatedRivetsSoundEvents;
 import dev.ashrielv.simulatedrivets.client.RivetClientSounds;
 import dev.ashrielv.simulatedrivets.client.OrientedBoxOutlineRenderer;
 import dev.ashrielv.simulatedrivets.rivet.RivetPlacePayload;
 import dev.ashrielv.simulatedrivets.rivet.RivetPlacement;
-import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundEvent;
@@ -71,7 +71,7 @@ public final class RivetPlacementOutlineClient {
             return previewYRotationDegrees;
          }
 
-         boolean freePosition = AllKeys.ctrlDown();
+         boolean freePosition = CreateCompat.keys().ctrlDown();
          Vec3 look = mc.player.getViewVector(1.0F);
          return RivetPlacement.effectiveYRotationDegrees(mc.level, bhr, freePosition, previewYRotationDegrees, look);
       } else {
@@ -97,7 +97,6 @@ public final class RivetPlacementOutlineClient {
    }
 
    public static void clientTick(Minecraft mc) {
-      Outliner outliner = Outliner.getInstance();
       if (mc.player != null && mc.level != null && !mc.options.hideGui && holdingRivet(mc)) {
          if (mc.screen != null) {
             resetRotateState(mc.player);
@@ -107,24 +106,24 @@ public final class RivetPlacementOutlineClient {
 
          BlockHitResult bhr = RivetPlacement.findPlacementHit(mc.level, mc.player);
          if (bhr == null) {
-            clearPreview(outliner);
+            clearPreview();
          } else if (isItemHatch(mc.level, bhr.getBlockPos())) {
-            clearPreview(outliner);
+            clearPreview();
          } else if (RivetPlacement.looksAtExistingRivet(mc.level, mc.player)) {
-            clearPreview(outliner);
+            clearPreview();
          } else {
-            boolean freePosition = AllKeys.ctrlDown();
+            boolean freePosition = CreateCompat.keys().ctrlDown();
             Vec3 look = mc.player.getViewVector(1.0F);
             int yRotation = RivetPlacement.effectiveYRotationDegrees(mc.level, bhr, freePosition, previewYRotationDegrees, look);
             if (RivetPlacement.crosshairTargetsExistingRivet(mc.level, bhr, freePosition, previewYRotationDegrees, look)) {
-               clearPreview(outliner);
+               clearPreview();
             } else {
                RivetPlacement.Resolved placement = RivetPlacement.resolve(bhr, freePosition).withYRotation(yRotation);
                boolean supported = RivetPlacement.isValidPlacement(mc.level, placement);
                int outlineColor = supported ? 10411635 : 16740721;
                RivetPlacement.PreviewOutline outline = RivetPlacement.previewOutline(placement);
                OrientedBoxOutlineRenderer.show(
-                  outliner,
+                  CreateCompat.outlines(),
                   "rivet_placement_preview",
                   outline.center(),
                   outline.axisRight(),
@@ -139,7 +138,7 @@ public final class RivetPlacementOutlineClient {
          }
       } else {
          resetRotateState(mc.player);
-         clearPreview(outliner);
+         clearPreview();
          previewYRotationDegrees = 0;
          previewYRotationDegreesExact = 0.0;
       }
@@ -220,7 +219,7 @@ public final class RivetPlacementOutlineClient {
          return null;
       }
 
-      boolean freePosition = AllKeys.ctrlDown();
+      boolean freePosition = CreateCompat.keys().ctrlDown();
       Vec3 look = mc.player.getViewVector(1.0F);
       int yRotation = RivetPlacement.effectiveYRotationDegrees(mc.level, bhr, freePosition, previewYRotationDegrees, look);
       RivetPlacement.Resolved placement = RivetPlacement.resolve(bhr, freePosition).withYRotation(yRotation);
@@ -232,7 +231,7 @@ public final class RivetPlacementOutlineClient {
    private static void tickRotateHoldAndFineRotation(Minecraft mc) {
       LocalPlayer player = mc.player;
       if (player != null) {
-         boolean rotateDown = AllKeys.altDown();
+         boolean rotateDown = CreateCompat.keys().altDown();
          long now = System.currentTimeMillis();
          if (rotateDown && !rotateWasDown) {
             rotatePressStartedMs = now;
@@ -282,8 +281,8 @@ public final class RivetPlacementOutlineClient {
       exitFineRotation();
    }
 
-   private static void clearPreview(Outliner outliner) {
-      OrientedBoxOutlineRenderer.clear(outliner, "rivet_placement_preview");
+   private static void clearPreview() {
+      OrientedBoxOutlineRenderer.clear(CreateCompat.outlines(), "rivet_placement_preview");
    }
 
    private static void playRotateSound(Minecraft mc) {
@@ -330,7 +329,8 @@ public final class RivetPlacementOutlineClient {
    }
 
    private static boolean isItemHatch(Level level, BlockPos pos) {
-      return AllBlocks.ITEM_HATCH.has(level.getBlockState(pos));
+      return BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock())
+         .equals(ResourceLocation.fromNamespaceAndPath("create", "item_hatch"));
    }
 
    private static boolean holdingRivet(Minecraft mc) {

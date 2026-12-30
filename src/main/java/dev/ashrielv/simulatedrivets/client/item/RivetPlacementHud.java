@@ -6,7 +6,7 @@
  */
 package dev.ashrielv.simulatedrivets.client.item;
 
-import com.simibubi.create.AllKeys;
+import dev.ashrielv.simulatedrivets.compat.CreateCompat;
 import dev.ashrielv.simulatedrivets.SimulatedRivets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -63,7 +63,7 @@ public final class RivetPlacementHud {
    private static void renderBottomHintRow(Minecraft mc, GuiGraphics guiGraphics) {
       int blueRgb = 11781103;
       int whiteRgb = 16777215;
-      boolean freePlace = AllKeys.ctrlDown();
+      boolean freePlace = CreateCompat.keys().ctrlDown();
       boolean fineRotation = RivetPlacementOutlineClient.isFineRotationActive();
       int ctrlKeyRgb = freePlace ? whiteRgb : blueRgb;
       int altKeyRgb = fineRotation ? whiteRgb : blueRgb;
@@ -71,8 +71,8 @@ public final class RivetPlacementHud {
       Style altKeyStyle = Style.EMPTY.withColor(TextColor.fromRgb(altKeyRgb));
       Style blueStyle = Style.EMPTY.withColor(TextColor.fromRgb(blueRgb));
       Style whiteStyle = Style.EMPTY.withColor(TextColor.fromRgb(whiteRgb));
-      MutableComponent bracketedCtrl = bracketedKey(AllKeys.CTRL_MODIFIER.getBoundKey(), ctrlKeyStyle);
-      MutableComponent bracketedAlt = bracketedKey(AllKeys.ALT_MODIFIER.getBoundKey(), altKeyStyle);
+      MutableComponent bracketedCtrl = bracketedKey(CreateCompat.keys().ctrlKeyName(), ctrlKeyStyle);
+      MutableComponent bracketedAlt = bracketedKey(CreateCompat.keys().altKeyName(), altKeyStyle);
       MutableComponent hint = Component.empty()
          .append(Component.translatable("simulatedrivets.rivet.placement_controls_free", new Object[]{bracketedCtrl}).withStyle(blueStyle))
          .append(Component.translatable("simulatedrivets.rivet.placement_controls_sep").withStyle(whiteStyle))

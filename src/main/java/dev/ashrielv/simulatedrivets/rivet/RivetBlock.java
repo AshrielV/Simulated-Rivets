@@ -7,7 +7,6 @@
 package dev.ashrielv.simulatedrivets.rivet;
 
 import com.mojang.serialization.MapCodec;
-import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.block.BlockSubLevelCollisionShape;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
@@ -43,7 +42,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class RivetBlock extends BaseEntityBlock implements BlockSubLevelCollisionShape, IWrenchable {
+public class RivetBlock extends BaseEntityBlock implements BlockSubLevelCollisionShape {
    public static final MapCodec<RivetBlock> CODEC = simpleCodec(RivetBlock::new);
    public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.values());
    public static final double HALF_PLANE_BLOCKS = 0.3125;

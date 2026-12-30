@@ -1,20 +1,22 @@
 /*
  * Simulated Rivets — the rivet feature extracted from Create: Coasters Simulated
  * by SilverGold (MIT License). See LICENSE and NOTICE.
- * Extracted from the decompiled 0.1.6 release; package/ids renamed, coaster,
- * cart and balloon features removed. Original copyright: SilverGold.
+ * With Create installed the tooltip goes through Create's tooltip system
+ * (compat.create.CreateRivetTooltips); without it, this vanilla version.
  */
 package dev.ashrielv.simulatedrivets.client.item;
 
-import com.simibubi.create.AllKeys;
-import com.simibubi.create.foundation.item.TooltipModifier;
-import com.simibubi.create.foundation.item.ItemDescription.Builder;
 import dev.ashrielv.simulatedrivets.SimulatedRivets;
-import net.createmod.catnip.lang.FontHelper.Palette;
+import dev.ashrielv.simulatedrivets.compat.CreateCompat;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @OnlyIn(Dist.CLIENT)
@@ -23,26 +25,41 @@ public final class RivetItemTooltips {
    }
 
    public static void register() {
-      TooltipModifier.REGISTRY.register((Item)SimulatedRivets.RIVET.get(), RivetItemTooltips::modify);
+      if (CreateCompat.isLoaded()) {
+         CreateCompat.registerCreateTooltip();
+      } else {
+         NeoForge.EVENT_BUS.addListener(RivetItemTooltips::modifyVanilla);
+      }
    }
 
-   private static void modify(ItemTooltipEvent event) {
-      String alt = AllKeys.ALT_MODIFIER.getBoundKey();
-      String ctrl = AllKeys.CTRL_MODIFIER.getBoundKey();
-      Builder builder = new Builder(Palette.STANDARD_CREATE);
-      builder.addSummary(I18n.get("item.simulatedrivets.rivet.tooltip.summary", new Object[0]));
-      builder.addBehaviour(
-         I18n.get("item.simulatedrivets.rivet.tooltip.condition1", new Object[]{alt}),
-         I18n.get("item.simulatedrivets.rivet.tooltip.behaviour1", new Object[0])
-      );
-      builder.addBehaviour(
-         I18n.get("item.simulatedrivets.rivet.tooltip.condition2", new Object[]{alt}),
-         I18n.get("item.simulatedrivets.rivet.tooltip.behaviour2", new Object[0])
-      );
-      builder.addBehaviour(
-         I18n.get("item.simulatedrivets.rivet.tooltip.condition3", new Object[]{ctrl}),
-         I18n.get("item.simulatedrivets.rivet.tooltip.behaviour3", new Object[0])
-      );
-      event.getToolTip().addAll(1, builder.build().getCurrentLines());
+   private static void modifyVanilla(ItemTooltipEvent event) {
+      if (!event.getItemStack().is((Item) SimulatedRivets.RIVET.get())) {
+         return;
+      }
+      String alt = CreateCompat.keys().altKeyName();
+      String ctrl = CreateCompat.keys().ctrlKeyName();
+      List<Component> lines = new ArrayList<>();
+      lines.add(Component.literal(stripMarkup(I18n.get("item.simulatedrivets.rivet.tooltip.summary")))
+         .withStyle(ChatFormatting.GRAY));
+      lines.add(Component.empty());
+      addBehaviour(lines, "item.simulatedrivets.rivet.tooltip.condition1", alt,
+         "item.simulatedrivets.rivet.tooltip.behaviour1");
+      addBehaviour(lines, "item.simulatedrivets.rivet.tooltip.condition2", alt,
+         "item.simulatedrivets.rivet.tooltip.behaviour2");
+      addBehaviour(lines, "item.simulatedrivets.rivet.tooltip.condition3", ctrl,
+         "item.simulatedrivets.rivet.tooltip.behaviour3");
+      event.getToolTip().addAll(1, lines);
+   }
+
+   private static void addBehaviour(List<Component> lines, String conditionKey, String keyName, String behaviourKey) {
+      lines.add(Component.literal(stripMarkup(I18n.get(conditionKey, keyName)))
+         .withStyle(ChatFormatting.GOLD));
+      lines.add(Component.literal("  " + stripMarkup(I18n.get(behaviourKey)))
+         .withStyle(ChatFormatting.GRAY));
+   }
+
+   /** The lang strings carry Create's _emphasis_ markup; vanilla tooltips show them plain. */
+   private static String stripMarkup(String text) {
+      return text.replace("_", "");
    }
 }
